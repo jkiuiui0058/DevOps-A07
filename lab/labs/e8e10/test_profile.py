@@ -201,4 +201,69 @@ class StudentE9A_241098114(unittest.TestCase):
                 self.assertEqual(result[field], full[field], field)
 
 
+class StudentE10A_241098114(unittest.TestCase):
+    def test_deleting_optional_header_invalidates_history(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / 'sample'
+            fixture(p)
+            (p/'config.h').write_text(
+                '#if __has_include("extra.h")\n#include "extra.h"\n#endif\n#define VALUE 1\n')
+            commit(p, '241098114: prepare optional header include')
+            old = scan(p)
+
+            # Independent expectations while the optional header exists.
+            self.assertEqual(old['actual'], {
+                'main.o': ['config.h', 'extra.h', 'main.c'],
+                'helper.o': ['helper.c'],
+            })
+            self.assertEqual(old['declared'], {
+                'main.o': ['main.c', 'unused.h'],
+                'helper.o': ['helper.c'],
+            })
+            self.assertEqual({(f['type'], f['target'], f['dependency'])
+                              for f in old['findings']}, {
+                ('MISSING', 'main.o', 'config.h'),
+                ('MISSING', 'main.o', 'extra.h'),
+                ('REDUNDANT', 'main.o', 'unused.h'),
+            })
+            unchanged = {name: (p/name).read_text()
+                         for name in ['config.h', 'Makefile', 'main.c', 'helper.c']}
+
+            # Delete only the optional file: unchanged directives must not reuse history.
+            (p/'extra.h').unlink()
+            commit(p, '241098114: delete optional header')
+            result = scan(p, old)
+            full = scan(p)
+            self.assertFalse((p/'extra.h').exists())
+            for name, text in unchanged.items():
+                self.assertEqual((p/name).read_text(), text, name)
+            self.assertEqual(result['actual'], {
+                'main.o': ['config.h', 'main.c'],
+                'helper.o': ['helper.c'],
+            })
+            self.assertEqual(result['declared'], {
+                'main.o': ['main.c', 'unused.h'],
+                'helper.o': ['helper.c'],
+            })
+            self.assertEqual(result['declared'], old['declared'])
+            self.assertEqual({(f['type'], f['target'], f['dependency'])
+                              for f in result['findings']}, {
+                ('MISSING', 'main.o', 'config.h'),
+                ('REDUNDANT', 'main.o', 'unused.h'),
+            })
+            self.assertEqual(result['added'], [])
+            self.assertEqual(result['resolved'], [['MISSING', 'main.o', 'extra.h']])
+            self.assertEqual(result['reused'], [])
+            self.assertEqual(result['refreshed'], ['main.o', 'helper.o'])
+            self.assertNotEqual(result['key'], old['key'])
+            self.assertEqual(set(old['key']['directives']), {
+                'config.h', 'extra.h', 'helper.c', 'main.c', 'unused.h',
+            })
+            self.assertEqual(set(result['key']['directives']), {
+                'config.h', 'helper.c', 'main.c', 'unused.h',
+            })
+            for field in ['actual', 'declared', 'findings']:
+                self.assertEqual(result[field], full[field], field)
+
+
 if __name__=='__main__':unittest.main()
