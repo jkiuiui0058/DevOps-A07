@@ -1,0 +1,24 @@
+{
+  "scope": "E12 A07 implementation and validation; deployed A/B end-to-end acceptance pending",
+  "a_service_passed": true,
+  "unit_tests_passed": 6,
+  "real_http_docker_smoke_passed": true,
+  "base_commit": "86c06c8602bb3f57e760535ccd1313ef9df8e268",
+  "target_commit": "9e69f53d0f868eb782de0a2523a5077df90dd7a9",
+  "full_job_id": "job-47446026f1bb480b8f59846e49031653",
+  "incremental_job_id": "job-07a06fb6613045238c4cc77e179529b3",
+  "report_sha256": "cadc6921ecd0b692f948f5464de8dfc143b3b23e35770a9dc85f8400b935c5a2",
+  "timeout_status": "TIMED_OUT",
+  "timeout_container_removed": true,
+  "recovery_status": "SUCCEEDED",
+  "b_source_compatibility": {
+    "passed": true,
+    "commit": "9856d18d10407ee059785b356f872b1e8bc841e3",
+    "real_b_patch_generated": true,
+    "independent_a_recheck_missing": 0,
+    "patch_sha256": "e5532ee117db5342e93e4f74609030f25d82e74b00ae801803393413f7d0ec17"
+  },
+  "deployed_b_api_e2e_completed": false,
+  "archive": "e12-evidence-v1.tar.gz",
+  "archive_sha256": "1cc61ba3180f3db862e34f47069ec8810c54b41cdd64808dd7f7340fecca107c"
+}

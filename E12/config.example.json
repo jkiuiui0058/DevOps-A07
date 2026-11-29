@@ -1,0 +1,20 @@
+{
+  "repository": {
+    "url": "https://example.com/pair07/two-source-project.git",
+    "commit": "2222222222222222222222222222222222222222"
+  },
+  "base_commit": "1111111111111111111111111111111111111111",
+  "configuration_id": "pair07-gcc-debug",
+  "verify_command": "./app",
+  "expected_output": "1",
+  "recheck": {
+    "header": "config.h",
+    "macro": "VALUE",
+    "old_value": "1",
+    "new_value": "2",
+    "target": "app",
+    "program": "./app",
+    "expected_output": "2",
+    "timeout_seconds": 120
+  }
+}
