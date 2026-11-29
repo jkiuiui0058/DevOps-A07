@@ -1,0 +1,3 @@
+# Full runtime evidence stays local; curated reports are kept alongside it.
+/raw/
+/*.tar.gz
