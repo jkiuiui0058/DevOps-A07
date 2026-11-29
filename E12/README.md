@@ -21,6 +21,8 @@ python -m unittest discover -s lab/labs/e11e12 -p 'test_*.py' -v
 
 六项测试包括真实本地 HTTP 请求，以及受控客户端的五阶段线路验证。受控客户端不代表真实跨组成功。
 
+E11/E12 的离线证据复核先逐字节核验归档中的运行源码哈希，再统一 LF/CRLF 比较当前 Python 源码，以兼容 Windows Git 检出。原始证据、报告与压缩包仍按原始字节校验。
+
 Linux Docker 主机上的真实验证（使用新目录和可用的个人工具链镜像）：
 
 ```bash

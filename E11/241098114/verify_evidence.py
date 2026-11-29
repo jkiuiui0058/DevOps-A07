@@ -2,6 +2,7 @@
 import hashlib
 import json
 import sys
+import tarfile
 from pathlib import Path, PurePosixPath
 
 HERE = Path(__file__).resolve().parent
@@ -17,10 +18,16 @@ def main():
     curated = load(HERE / 'result.json')
     archive_hash = hashlib.sha256((HERE / curated['archive']).read_bytes()).hexdigest()
     assert archive_hash == curated['archive_sha256']
-    for line in (HERE / 'raw/source-sha256.txt').read_text().splitlines():
-        expected, name = line.split(maxsplit=1)
-        source = HERE / 'raw/source.tar.gz' if name == 'source.tar.gz' else HERE.parents[1] / name
-        assert hashlib.sha256(source.read_bytes()).hexdigest() == expected, name
+    with tarfile.open(HERE / 'raw/source.tar.gz') as sources:
+        for line in (HERE / 'raw/source-sha256.txt').read_text().splitlines():
+            expected, name = line.split(maxsplit=1)
+            if name == 'source.tar.gz':
+                assert hashlib.sha256((HERE / 'raw/source.tar.gz').read_bytes()).hexdigest() == expected
+                continue
+            original = sources.extractfile(name).read()
+            assert hashlib.sha256(original).hexdigest() == expected, name
+            # Runtime source bytes stay strict; current checkout may use Windows CRLF.
+            assert (HERE.parents[1] / name).read_bytes().replace(b'\r\n', b'\n') == original.replace(b'\r\n', b'\n'), name
     raw = HERE / 'raw/lab/work/e11-a-01'
     manifest = load(raw / 'sha256-manifest.json')
     for name, expected in manifest.items():
