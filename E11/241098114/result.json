@@ -1,0 +1,50 @@
+{
+  "scope": "E11-A",
+  "passed": true,
+  "dataset": "Controlled C/Make fixture with real Git commits; not a production project",
+  "base_commit": "5c81c3674aae0be37a950217be33589ab288bc86",
+  "cases": [
+    {
+      "name": "include-change",
+      "target_commit": "56899fdd3e84ca110a9278d090d13badca7d3f13",
+      "job_id": "job-c71a877f753a4a1d8e8aca0f9b46f119",
+      "trace_id": "trace-527df826415245be8648edbc360e4e1e",
+      "status": "SUCCEEDED",
+      "reused": [],
+      "refreshed": ["main.o", "helper.o"],
+      "added": [["MISSING", "main.o", "extra.h"]],
+      "actual_equal": true,
+      "declared_equal": true,
+      "findings_equal": true
+    },
+    {
+      "name": "personal-body-change",
+      "target_commit": "82f41c280bfdf085b0a849c9390af9dd60db9c30",
+      "job_id": "job-09429ed8bb9940118deaa5f5319a0b04",
+      "trace_id": "trace-5ee2b5c71aeb4c5ead8e59feb16adf3a",
+      "status": "SUCCEEDED",
+      "reused": ["main.o", "helper.o"],
+      "refreshed": [],
+      "added": [],
+      "actual_equal": true,
+      "declared_equal": true,
+      "findings_equal": true
+    }
+  ],
+  "contract_checks": {
+    "wrong_envelope_commit": "STALE_REPORT",
+    "wrong_cache_commit": "STALE_REPORT",
+    "wrong_schema": "SCHEMA_MISMATCH",
+    "changed_content": "ARTIFACT_HASH_MISMATCH",
+    "passed": 4
+  },
+  "offline_verification": {
+    "passed": true,
+    "manifest_files_verified": 169,
+    "full_traces_reanalyzed": 4
+  },
+  "runtime_image_id": "sha256:85d6075e4cb59b4dff702293a15457aa56d02c7b59722347bee776c6bcb93048",
+  "archive": "e11-a-241098114-v1.tar.gz",
+  "archive_sha256": "a131e7c6627ae8bab91b32f49123fe21569bf105837dc7863c343488e77d0fce",
+  "raw_evidence": "raw/lab/work/e11-a-01"
+}
