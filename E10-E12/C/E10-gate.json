@@ -1,0 +1,11 @@
+{
+  "track": "A",
+  "passed": true,
+  "rows": 30,
+  "comparison_scope": [
+    "main.o",
+    "helper.o"
+  ],
+  "buildchecker_status": "SUCCEEDED",
+  "object_missing_remaining": 0
+}

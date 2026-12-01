@@ -1,0 +1,20 @@
+{
+  "repository": {
+    "url": "https://github.com/jkiuiui0058/pair07-e12-sample.git",
+    "commit": "9a2f8e85d7877cc439ea4a0634b4fb6982c8abe4"
+  },
+  "base_commit": "d04d45fec4ed919eee6fef98a46449bb3083cbcc",
+  "configuration_id": "pair07-c-241250082-debug",
+  "verify_command": "./app",
+  "expected_output": "1",
+  "recheck": {
+    "header": "config.h",
+    "macro": "VALUE",
+    "old_value": "1",
+    "new_value": "2",
+    "target": "app",
+    "program": "./app",
+    "expected_output": "2",
+    "timeout_seconds": 120
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "passed": true,
+  "archive": "C-progress-20261201-193501.tar.gz",
+  "archive_sha256": "39c93d6c6af1a8279a25c0a3b12a3b60abd3bdf6686e9f7a8f39ca3da98d4434",
+  "archive_files_compared": 352,
+  "secret_pattern_hits": 0,
+  "e10_standard_rows": 30,
+  "e10_personal_rows": 5,
+  "scan_jsons_checked": 70,
+  "timing_values_checked": 70,
+  "standard_performance": [
+    {
+      "case": "unchanged",
+      "n": 5,
+      "inc_median_s": 0.0028558606281876564,
+      "full_median_s": 0.016282456927001476,
+      "inc_min_s": 0.0027036210522055626,
+      "inc_max_s": 0.0033280160278081894,
+      "full_over_inc": 5.701418607859168
+    },
+    {
+      "case": "body",
+      "n": 5,
+      "inc_median_s": 0.0033766129054129124,
+      "full_median_s": 0.02228582790121436,
+      "inc_min_s": 0.0025701820850372314,
+      "inc_max_s": 0.003477266989648342,
+      "full_over_inc": 6.600054115024214
+    },
+    {
+      "case": "include",
+      "n": 5,
+      "inc_median_s": 0.01668088324368,
+      "full_median_s": 0.016418986953794956,
+      "inc_min_s": 0.01626653876155615,
+      "inc_max_s": 0.018874021247029305,
+      "full_over_inc": 0.9842996149508887
+    },
+    {
+      "case": "declaration",
+      "n": 5,
+      "inc_median_s": 0.0031925090588629246,
+      "full_median_s": 0.01668695081025362,
+      "inc_min_s": 0.0023839790374040604,
+      "inc_max_s": 0.0034140218049287796,
+      "full_over_inc": 5.226907896761618
+    },
+    {
+      "case": "flags",
+      "n": 5,
+      "inc_median_s": 0.015979477670043707,
+      "full_median_s": 0.015314274933189154,
+      "inc_min_s": 0.015617950819432735,
+      "inc_max_s": 0.016961151733994484,
+      "full_over_inc": 0.9583714342489685
+    },
+    {
+      "case": "header",
+      "n": 5,
+      "inc_median_s": 0.017420648131519556,
+      "full_median_s": 0.017193379811942577,
+      "inc_min_s": 0.017121337354183197,
+      "inc_max_s": 0.018713308963924646,
+      "full_over_inc": 0.9869540835759275
+    }
+  ],
+  "personal_performance": [
+    {
+      "case": "nested-include-replacement",
+      "n": 5,
+      "inc_median_s": 0.018135748337954283,
+      "full_median_s": 0.016841643024235964,
+      "inc_min_s": 0.016142754815518856,
+      "inc_max_s": 0.023528297897428274,
+      "full_over_inc": 0.9286434014410075
+    }
+  ],
+  "e11_manifest_files": 169,
+  "full_traces_reanalyzed": 5,
+  "e11_cases": {
+    "include-change": {
+      "job_id": "job-b3f37564f53340ff9f9adbbf7137f141",
+      "trace_id": "trace-32262f9adf774ba385effaa20911d1fd",
+      "base_commit": "ff67aae2aa48319be5e8ed68c675e58241035cec",
+      "target_commit": "5a476b1d27fa3c3ab2e7dac871fbefd23a62e5a9",
+      "reused": [],
+      "refreshed": [
+        "main.o",
+        "helper.o"
+      ],
+      "added": [
+        [
+          "MISSING",
+          "main.o",
+          "extra.h"
+        ]
+      ]
+    },
+    "personal-body-change": {
+      "job_id": "job-0a2c8b18eff64c19a7c83a30513ce9e5",
+      "trace_id": "trace-03875c4c569542f5bb76ed51a8b5fb74",
+      "base_commit": "ff67aae2aa48319be5e8ed68c675e58241035cec",
+      "target_commit": "88a7cdaf385287a9bc0fc63fe5c9bd89db539aa8",
+      "reused": [
+        "main.o",
+        "helper.o"
+      ],
+      "refreshed": [],
+      "added": []
+    }
+  },
+  "source_identity": {
+    "capture_stage": "after personal test execution",
+    "experiment_start_commit": "a9ac84c89ae86e3cde085885c938aaf43d32fb71",
+    "current_outer_head": "a9ac84c89ae86e3cde085885c938aaf43d32fb71",
+    "image_id": "sha256:0d7031079fd1b8c0fa64036131df875c2c1b7b4bd8dfa59f880c9298e2148eeb",
+    "source_sha256": {
+      "lab/classroom_helpers.sh": "bbbc6c5e9e998e0ed8c5d781bf3122a835a8f0a6eafd67cbae85827b45cb2549",
+      "lab/labs/e8e10/lab.py": "753e50483e40a6aa066d939d32bad3c5bec8acd1d09731f12abe9868fa962ecf",
+      "lab/labs/e8e10/test_profile.py": "90373426b8113c655ccd9c32ce2e788cbfcbfdccc71119219272f73ed89e5df8",
+      "lab/labs/e8e10/test_c_241250082.py": "d4d9db431874ade9b9c41e059402533eed4231a1d183ca32f431169132321f5a"
+    },
+    "test_result": "User terminal: 17 tests, 0.955s, OK, exit 0",
+    "note": "New personal test is a working-tree contribution; not yet committed."
+  },
+  "e12_preflight": {
+    "FULL_CHECK": {
+      "job_id": "job-3b9945c745d5411fa012d7f97069730a",
+      "status": "SUCCEEDED",
+      "error": null
+    },
+    "INCREMENTAL_CHECK": {
+      "job_id": "job-b8cc0ffa745e4605b9f0390afef57323",
+      "status": "SUCCEEDED",
+      "error": null
+    },
+    "REPAIR": {
+      "job_id": "job-87386ada9bcc46feb79b3678d37eb81b",
+      "status": "FAILED",
+      "error": {
+        "code": "REPAIR_6001",
+        "details": {},
+        "message": "report artifact not found: artifact://pair07/job-b8cc0ffa745e4605b9f0390afef57323/report.json"
+      }
+    }
+  },
+  "deployed_b_api_e2e_completed": false,
+  "real_project_completed": false,
+  "limits": [
+    "Archive hash was computed locally; cloud SHA256 sidecar was not supplied.",
+    "Nested .git directories were excluded during transfer; E10 internal Git history cannot be fully reconstructed.",
+    "E12 report bytes were checked; raw E12 evidence.tar.gz files are not included.",
+    "Secret scan is a focused pattern check, not a guarantee of absence of every possible secret."
+  ]
+}

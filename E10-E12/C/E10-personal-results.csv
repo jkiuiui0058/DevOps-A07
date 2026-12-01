@@ -1,0 +1,6 @@
+case,repeat,equal,incremental_s,full_s,reused,refreshed
+nested-include-replacement,1,True,0.023528297897428274,0.022287548054009676,0,2
+nested-include-replacement,2,True,0.01948311971500516,0.016841643024235964,0,2
+nested-include-replacement,3,True,0.018135748337954283,0.016317768022418022,0,2
+nested-include-replacement,4,True,0.016142754815518856,0.015618752222508192,0,2
+nested-include-replacement,5,True,0.01811695611104369,0.017893259413540363,0,2
