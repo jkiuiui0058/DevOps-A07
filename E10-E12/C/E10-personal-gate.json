@@ -1,0 +1,8 @@
+{
+  "track": "A",
+  "case": "nested-include-replacement",
+  "passed": true,
+  "rows": 5,
+  "base_commit": "ffd4a0ce94dcd9f58514966822b0dc0c120a4733",
+  "target_commit": "c7a244d745dfe644d82f7df802ff39237979215d"
+}
