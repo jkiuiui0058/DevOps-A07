@@ -1,0 +1,78 @@
+{
+  "author": "241250005",
+  "stage": "e10",
+  "track": "A",
+  "image": "course-e8e10:ci",
+  "note": "Teaching profile; scan timing excludes a full clean build. Incremental can be slower on tiny samples and is kept as-is.",
+  "command": "docker run --rm --network none --cap-add SYS_PTRACE --user $(id -u):$(id -g) -e HOME=/tmp -v \"$PWD:/course\" -w /course course-e8e10:ci python3 labs/e8e10/lab.py e10 --track A --out /course/work/e10-B-241250005",
+  "rows": 30,
+  "gate": {
+    "track": "A",
+    "passed": true,
+    "rows": 30
+  },
+  "scenarios": {
+    "unchanged": {
+      "n": 5,
+      "all_equal": true,
+      "incremental_median_s": 0.00239,
+      "incremental_min_s": 0.001923,
+      "incremental_max_s": 0.003207,
+      "full_median_s": 0.008056,
+      "reused": 2,
+      "refreshed": 0
+    },
+    "body": {
+      "n": 5,
+      "all_equal": true,
+      "incremental_median_s": 0.001976,
+      "incremental_min_s": 0.001894,
+      "incremental_max_s": 0.002354,
+      "full_median_s": 0.007992,
+      "reused": 2,
+      "refreshed": 0
+    },
+    "include": {
+      "n": 5,
+      "all_equal": true,
+      "incremental_median_s": 0.007829,
+      "incremental_min_s": 0.007568,
+      "incremental_max_s": 0.008201,
+      "full_median_s": 0.007796,
+      "reused": 0,
+      "refreshed": 2
+    },
+    "declaration": {
+      "n": 5,
+      "all_equal": true,
+      "incremental_median_s": 0.002028,
+      "incremental_min_s": 0.001906,
+      "incremental_max_s": 0.002594,
+      "full_median_s": 0.007821,
+      "reused": 2,
+      "refreshed": 0
+    },
+    "flags": {
+      "n": 5,
+      "all_equal": true,
+      "incremental_median_s": 0.008676,
+      "incremental_min_s": 0.008435,
+      "incremental_max_s": 0.00919,
+      "full_median_s": 0.00938,
+      "reused": 0,
+      "refreshed": 2
+    },
+    "header": {
+      "n": 5,
+      "all_equal": true,
+      "incremental_median_s": 0.009543,
+      "incremental_min_s": 0.008899,
+      "incremental_max_s": 0.018216,
+      "full_median_s": 0.008599,
+      "reused": 0,
+      "refreshed": 2
+    }
+  },
+  "raw_evidence_path": "lab/work/e10-B-241250005 (gitignored; includes per-case JSON, results.csv, final-buildchecker/)",
+  "a_original_packets": "not obtained; marked PENDING_OBTAIN (see personal report)"
+}
