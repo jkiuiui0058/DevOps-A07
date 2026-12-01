@@ -1,0 +1,42 @@
+name: E11-E12 validation
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    name: e11e12-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Standard-library API, wiring and boundary regression tests
+        working-directory: lab/labs/e11e12
+        run: python3 -m unittest -v test_api test_api_edges test_orchestrate
+
+  e11-graph:
+    name: e11-graph-docker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    needs: contract
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build teaching toolchain image
+        run: docker build -f lab/labs/e8e10/environment/services/buildchecker/Dockerfile -t course-e8e10:ci lab/labs/e8e10/environment
+      - name: E11 baseline actual-graph vs incremental (real commits)
+        working-directory: lab
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --cap-add SYS_PTRACE --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e PYTHONPATH=/course/labs/e8e10:/app \
+            -v "$PWD:/course" -w /course course-e8e10:ci \
+            python3 labs/e11e12/e11_a.py --out /course/work/ci-e11
+      - name: Archive E11 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e11-evidence-${{ github.run_id }}
+          path: lab/work/ci-e11
+          retention-days: 14
