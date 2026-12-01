@@ -14,7 +14,7 @@
 | E10 标准矩阵 | [E10-results.csv](E10-results.csv)、[E10-performance-summary.csv](E10-performance-summary.csv)、[E10-gate.json](E10-gate.json) | 30 组通过 |
 | E10 自主场景 | [E10-personal-results.csv](E10-personal-results.csv)、[E10-personal-performance-summary.csv](E10-personal-performance-summary.csv)、[E10-personal-gate.json](E10-personal-gate.json) | 二级 include 替换，5 组通过 |
 | 新增个人测试 | `lab/labs/e8e10/test_c_241250082.py` | 云端完整17项通过；本地单项复跑通过 |
-| 个人测试 CI | `.github/workflows/e10-c.yml` | 已配置；尚无本分支新提交对应的 GitHub Actions 结果 |
+| 个人测试 CI | `.github/workflows/e10-c.yml` | 已配置；阶段提交7f64dae的独立用例检查通过|
 | 共享样例与配置 | [dataset.json](dataset.json)、[E12-sample-config.json](E12-sample-config.json) | 已发布、A07 实际全量/增量通过；明确为生成样例 |
 | B07 修复预检 | 见个人报告及 verification-summary | FAILED / REPAIR_6001，尚未读取报告或生成补丁 |
 | 真实 DRAFT 五阶段及真实项目 | 见个人报告“剩余工作” | 待完成 |
