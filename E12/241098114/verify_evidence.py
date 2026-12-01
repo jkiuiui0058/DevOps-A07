@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import sys
+import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -33,9 +34,13 @@ def main():
     summary = load(HERE / 'result.json')
     assert sha(HERE / summary['archive']) == summary['archive_sha256']
     raw = HERE / 'raw'
-    for line in (raw / 'source-sha256.txt').read_text().splitlines():
-        expected, name = line.split(maxsplit=1)
-        assert sha(ROOT / name) == expected, name
+    with tarfile.open(raw / 'source-final.tar.gz') as sources:
+        for line in (raw / 'source-sha256.txt').read_text().splitlines():
+            expected, name = line.split(maxsplit=1)
+            original = sources.extractfile(name).read()
+            assert hashlib.sha256(original).hexdigest() == expected, name
+            # Verify runtime bytes first, then tolerate only Git checkout newline conversion.
+            assert (ROOT / name).read_bytes().replace(b'\r\n', b'\n') == original.replace(b'\r\n', b'\n'), name
     smoke = raw / 'lab/work/e12-smoke-01'
     observed = load(smoke / 'smoke-summary.json')
     assert observed['passed'] and observed['timeout_container_removed']
