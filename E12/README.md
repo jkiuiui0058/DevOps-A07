@@ -5,6 +5,8 @@
 - `lab/labs/e11e12/api.py`：异步检测 API、持久化、幂等与产物下载。
 - `worker.py`：容器内的全量/增量检测、B07 报告适配及补丁复检。
 - `deploy.py`：个人目录部署入口，生成私有凭据，保存服务 PID/日志。
+- `https_gateway.py`：独立 HTTPS 网关、IP 证书申请及续期；`verify_https.py` 验证真实外网 TLS/鉴权下载。
+- `export_handoff.py`：从私有凭据生成仅供配对组传递的实际调用资料，不输出凭据到终端。
 - `orchestrate.py`：DRAFT → A全量 → A增量 → MDFixer → A独立复检。
 - `test_api.py`、`test_orchestrate.py`：HTTP 契约及受控五阶段串联测试。
 - `cloud_smoke.py`：真实 HTTP/Git/Docker/strace 场景验证。
@@ -40,6 +42,24 @@ python3 lab/labs/e11e12/deploy.py \
 ```
 
 默认 127.0.0.1:18087。runtime/credentials.json 权限 0600，包含控制 token 与产物读取 token；不提交、不复制到公共文档。服务日志及 service.pid 在同目录。停止时只处理该文件记录的本人服务进程，不能停止共享 Docker daemon 或其他人的服务。恢复服务时可直接用 api.py 指向原 jobs 目录并从私有文件加载环境变量。
+
+### 公网 HTTPS 入口
+
+当个人主机 80/443 空闲且安全组已放行时，可以在个人目录启动独立网关：
+
+```bash
+python3 lab/labs/e11e12/https_gateway.py deploy \
+  --runtime lab/work/e12-https-NEW --ip '<服务公网IPv4>' \
+  --certbot-image '<个人Certbot镜像标签>' --nginx-image '<个人nginx镜像标签>'
+```
+
+采用 Certbot 5.4+ 的 IP/shortlived 证书，先验证 staging 再申请公开证书；nginx 只监听 443 并转发内网后端。配置、证书及续期日志均在个人 runtime，不改全局 nginx、防火墙、认证文件或 Docker 配置。访问日志关闭，避免记录私有产物地址。证书约 160 小时有效，独立后台进程每 6 小时检查续期并重载自己的 nginx 容器；续期 dry-run 已验证通过。主机重启后需恢复 API 与该续期进程，不能仅凭 nginx 容器重启就认定整条服务恢复。
+
+```bash
+python3 lab/labs/e11e12/https_gateway.py renew --runtime '<原个人HTTPS运行目录>'
+python lab/labs/e11e12/verify_https.py --url '<实际HTTPS地址>' \
+  --credentials '<私有凭据JSON>' --job-id '<已成功任务>' --out lab/work/https-check-NEW.json
+```
 
 ## E12 串联
 
