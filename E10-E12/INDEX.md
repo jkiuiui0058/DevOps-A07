@@ -13,11 +13,13 @@
 | A07 启动/产物说明 | `E10-E12/B/A07启动与产物读取说明.md` | B / 241250005 | 可复用，供 C 调用 |
 | E11/E12 CI | `.github/workflows/e11e12.yml` | B / 241250005 | 本地等价验证通过；run URL PENDING_PUSH |
 | 镜像源修复 | `lab/labs/e8e10/environment/services/buildchecker/Dockerfile` | B / 241250005 | 参数化，校验保留 |
-| 真实 B07 五阶段 | `E10-E12/C/` | C | PENDING_C |
-| C 联调子包 | `E10-E12/C/` | C | PENDING_C |
+| 真实 B07 五阶段（共享生成样例） | `E10-E12/C/E12-联调记录.md` | C / 241250082 | 恢复后通过；原超时保留，A07 独立复检无 MD |
+| C 联调子包 | `E10-E12/C/` | C / 241250082 | E10/E11 已复核；E12 新增九份产物哈希、三次完整追踪复核，最终课程包待汇总 |
 | A 交接材料 | `E10-E12/A/` | A | PENDING_OBTAIN |
-| 固定样例 / 真实项目 E12 | `E10-E12/E12-sample/`、`E10-E12/E12-real/` | C | PENDING_C |
+| 固定共享样例 E12 | `E10-E12/C/E12-联调记录.md` | C | 真实部署服务联调恢复后通过 |
 | 失败案例 | `E10-E12/negative-cases/` | B / C | 部分（契约拒绝在 B） |
-| 契约与数据 | `E10-E12/contracts-and-dataset/` | C 数据 / B 校验 | PENDING_C |
+| 契约与数据 | `E10-E12/C/dataset.json`、`E10-E12/C/E12-sample-config.json`、`E10-E12/C/E12-联调记录.md` | C 数据 / B 校验 | 共享输入及实际请求来源已记录，双方签收待补 |
 
 说明：`lab/work/` 下的原始证据被 `.gitignore` 忽略，仅小型汇总与索引入 Git。最终 ZIP、包内 `manifest.sha256` 与包外 SHA256 在收齐 A/C 子包后由 B 机械生成。
+
+C 于2026-12-02按本地收到的第二批原始证据更新上述本人状态。详情及限制见C/E12-联调记录.md，本轮输入为课程生成的共享样例。

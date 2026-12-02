@@ -1,0 +1,11 @@
+{
+  "source_type": "course-generated integration sample",
+  "repository_url": "https://github.com/jkiuiui0058/pair07-e12-sample.git",
+  "base_commit": "d04d45fec4ed919eee6fef98a46449bb3083cbcc",
+  "target_commit": "9a2f8e85d7877cc439ea4a0634b4fb6982c8abe4",
+  "build_command": "make app",
+  "verify_command": "./app",
+  "expected_output": "1",
+  "header_change_expected_output": "2",
+  "acceptance_scope": "Generated sample only; real-project acceptance pending"
+}
