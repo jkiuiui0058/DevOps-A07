@@ -11,12 +11,12 @@
 | E11 图/增量复核 | `E10-E12/B/E11-precheck-summary.json` | B / 241250005 | 本次 Docker 独立运行通过 |
 | API/契约边界回归 | `lab/labs/e11e12/test_api_edges.py` | B / 241250005 | 6 组用例通过 |
 | A07 启动/产物说明 | `E10-E12/B/A07启动与产物读取说明.md` | B / 241250005 | 可复用，供 C 调用 |
-| E11/E12 CI | `.github/workflows/e11e12.yml` | B / 241250005 | 本地等价验证通过；run URL PENDING_PUSH |
+| E11/E12 CI | `.github/workflows/e11e12.yml` | B / 241250005 | PR #20 全部检查通过（merge `a9ac84c`）；main 复跑通过 |
 | 镜像源修复 | `lab/labs/e8e10/environment/services/buildchecker/Dockerfile` | B / 241250005 | 参数化，校验保留 |
 | 真实 B07 五阶段（共享生成样例） | `E10-E12/C/E12-联调记录.md` | C / 241250082 | 恢复后通过；原超时保留，A07 独立复检无 MD |
-| C 联调子包 | `E10-E12/C/` | C / 241250082 | E10/E11 已复核；E12 新增九份产物哈希、三次完整追踪复核，最终课程包待汇总 |
-| A 交接材料 | `E10-E12/A/` | A | PENDING_OBTAIN |
-| 固定共享样例 E12 | `E10-E12/C/E12-联调记录.md` | C | 真实部署服务联调恢复后通过 |
+| C 联调子包 | `E10-E12/C/` | C / 241250082 | 已并入本组包（PR #21/#22 已合并） |
+| A 交接材料 | `E10-E12/A/` | A / 241098114 | 材料已合入 main（PR #23）；原始证据包待 A 实际发送（PENDING_PACKET） |
+| 固定共享样例 E12 | `E10-E12/C/E12-联调记录.md` | C / 241250082 | 真实部署服务联调恢复后通过（已合入 main） |
 | 失败案例 | `E10-E12/negative-cases/` | B / C | 部分（契约拒绝在 B） |
 | 契约与数据 | `E10-E12/C/dataset.json`、`E10-E12/C/E12-sample-config.json`、`E10-E12/C/E12-联调记录.md` | C 数据 / B 校验 | 共享输入及实际请求来源已记录，双方签收待补 |
 

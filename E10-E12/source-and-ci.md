@@ -4,9 +4,9 @@
 
 | 项 | 值 |
 |---|---|
-| 远端 main | `2c3cf989d7559b88a172b374216a27f0a64e7307`（PR #18 合并，2026-11-30 19:43 +0800） |
-| B 工作分支 | `e10-e12/b-verification`（基于 origin/main） |
-| 说明 | 分工 PDF 记录的 `2d516fa4…` 已被 PR #18 前进；B 以核对后的 `2c3cf98` 为准 |
+| 远端 main（本轮汇总基线） | `26af801297f7cf583d78f9d9fea89686c9b3f11a`（PR #20/#21/#22/#23 合并后，2026-12-02 21:38 +0800） |
+| B 工作分支 | `e10-e12/b-verification`，已由 PR #20 合并（merge `a9ac84c89ae86e3cde085885c938aaf43d32fb71`） |
+| 说明 | 分工 PDF 记录 `2d516fa4…` 已被多次前进；以 main `26af801` 为准 |
 
 ## 既有 PR（A）
 
@@ -16,7 +16,10 @@
 | #15 | E11 集成 | 已合并 |
 | #16 | E12 公共实现 | 已合并 |
 | #17 | 换行符复核兼容修复 | 按用户意见不合并，不作为前置 |
-| #18 | e10-e12/work | 已合并（本轮 main 来源） |
+| #18 | e10-e12/work（分工清单） | 已合并 |
+| #20 | B 边界回归测试、E11/E12 CI、镜像源参数化 | 已合并（merge `a9ac84c`） |
+| #21 / #22 | C 集成与 E12 联调证据 | 已合并 |
+| #23 | A 交接材料 | 已合并 |
 
 ## 教学工具链镜像
 
@@ -35,7 +38,14 @@
 |---|---|---|
 | `e7-quality-gate.yml` | E7 | 保留，未改动 |
 | `e8e10.yml` | E8-E10 | 保留，未改动 |
-| `e11e12.yml` | E11/E12（新增） | 本地等价验证通过；GitHub run URL PENDING_PUSH |
+| `e11e12.yml` | E11/E12（新增） | PR #20 全绿（contract/e11-graph-docker）；main 复跑 https://github.com/jkiuiui0058/DevOps-A07/actions/runs/46893656493 |
+| `e10-c-personal.yml` | C 个人回归（C 新增） | main 复跑 https://github.com/jkiuiui0058/DevOps-A07/actions/runs/46893656476 |
+
+main 合并后复跑（2026-12-02，全部 success）：
+
+- E7: https://github.com/jkiuiui0058/DevOps-A07/actions/runs/46893656284
+- E8-E10: https://github.com/jkiuiui0058/DevOps-A07/actions/runs/46893656552
+- E11-E12: https://github.com/jkiuiui0058/DevOps-A07/actions/runs/46893656493
 
 本地等价运行记录（2026-12-01）：
 
@@ -45,6 +55,7 @@
 
 ## 待补
 
-- 推送 PR 后补：各工作流实际 run URL、触发 SHA、退出码、artifact 名与回执。
-- 真实 B07/LLM/DRAFT 部署与镜像 digest 由 C 提供后并入。
-- A 原始包 SHA256 取得后并入。
+- A 原始证据包实际接收后：补包外 SHA256 与 `verify_handoff.py` 复核记录（当前 PENDING_PACKET）。
+- 真实 B07/LLM/DRAFT 镜像 digest 引用 C 的 `E12-联调记录.md`，不再重复记录。
+- 课程平台提交回执：提交后补录。
+- `#17` 保持不合并。
