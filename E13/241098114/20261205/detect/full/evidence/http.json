@@ -1,0 +1,15 @@
+{
+  "service": "a07",
+  "path": "/v1/artifacts/pair07/job-6b15a67c5ab749ac9762278d173a0b66/evidence.tar.gz",
+  "authenticated": true,
+  "http_status": 200,
+  "elapsed_s": 0.141,
+  "recorded_at": "2026-12-05T08:44:18.354319+00:00",
+  "body_sha256": "b2f9c7fad403a4d0c4e4308002b3d171f64f062a1afdb8844cfcbd95e4b99f02",
+  "redacted": true,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:44:18 GMT",
+    "Content-Type": "application/gzip",
+    "X-Artifact-Sha256": "b2f9c7fad403a4d0c4e4308002b3d171f64f062a1afdb8844cfcbd95e4b99f02"
+  }
+}

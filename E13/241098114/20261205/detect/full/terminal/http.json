@@ -1,0 +1,14 @@
+{
+  "service": "a07",
+  "path": "/v1/jobs/job-6b15a67c5ab749ac9762278d173a0b66",
+  "authenticated": true,
+  "http_status": 200,
+  "elapsed_s": 0.109,
+  "recorded_at": "2026-12-05T08:31:03.299042+00:00",
+  "body_sha256": "328ac1e000f53d3b8944ab141df0b89225c868852ee09e5766e4d522edcebfaa",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:31:03 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

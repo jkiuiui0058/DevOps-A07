@@ -1,0 +1,44 @@
+{
+  "error": null,
+  "execution": {
+    "attempts": 1,
+    "created_at": "2026-12-05T08:34:09Z",
+    "finished_at": null,
+    "queued_at": "2026-12-05T08:34:09Z",
+    "runner": "7ab1a9747578",
+    "started_at": null
+  },
+  "input": {
+    "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+    "env": {
+      "build": "make clean && make app",
+      "verify": "./app",
+      "verify_expected_output": "25"
+    },
+    "idempotency_key": "trace-e13-a07-9a4158ca05db4dc8a65365a136473c77-hash",
+    "makefile": "Makefile",
+    "md_report_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "md_report_uri": "artifact://pair07/job-5bf4cf1c2e854b97bfbbe9e57026fd2e/report.json",
+    "recheck": {
+      "expected_output": "27",
+      "header": "policy.h",
+      "macro": "POLICY_CORRECTION",
+      "new_value": "5",
+      "old_value": "3",
+      "program": "./app",
+      "target": "app",
+      "timeout_seconds": 120
+    },
+    "repository": {
+      "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git"
+    },
+    "time_limit": 600
+  },
+  "job_id": "job-26c4b96de5c2481cacdf7f53ced9cf41",
+  "job_type": "REPAIR",
+  "output": null,
+  "schema_version": "1.0",
+  "status": "QUEUED",
+  "trace_id": "trace-e13-a07-9a4158ca05db4dc8a65365a136473c77"
+}

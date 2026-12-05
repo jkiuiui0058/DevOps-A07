@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "trace-e13-independent-71b57a2bf6b645398e8fdb6a35bd281a",
+  "job_type": "FULL_CHECK",
+  "input": {
+    "repository": {
+      "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git"
+    },
+    "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+    "environment": {
+      "image": "course-e11:241098114-20261128-01",
+      "project_root": "/workspace/project"
+    },
+    "build": {
+      "clean_command": "make clean",
+      "build_command": "make app",
+      "verify_command": "make verify",
+      "timeout_seconds": 900
+    },
+    "configuration_id": "e13-a07-calibration-gcc-o0",
+    "defined_by": "A07",
+    "idempotency_key": "independent-89e12b84aa214da8b9a59123af8c5482"
+  },
+  "job_id": "job-c9fc6a8e76bc4cb48115b423b006cd77"
+}

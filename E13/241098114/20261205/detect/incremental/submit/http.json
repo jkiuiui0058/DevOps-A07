@@ -1,0 +1,14 @@
+{
+  "service": "a07",
+  "path": "/v1/incremental-check-jobs",
+  "authenticated": true,
+  "http_status": 202,
+  "elapsed_s": 0.094,
+  "recorded_at": "2026-12-05T08:31:03.615641+00:00",
+  "body_sha256": "f9df736241558aee44b5d764028d3a7bf3e61e18a89377d2b917c3afb89f285e",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:31:03 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

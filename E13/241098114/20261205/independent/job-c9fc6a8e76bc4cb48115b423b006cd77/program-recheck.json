@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "before_output": "25",
+  "after_output": "27",
+  "macro_new_value": "5",
+  "expected_output": "27",
+  "main_object_rebuilt": true,
+  "commands": [
+    {
+      "args": [
+        "make",
+        "clean"
+      ],
+      "returncode": 0,
+      "stdout": "rm -f app main.o helper.o\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "make",
+        "app"
+      ],
+      "returncode": 0,
+      "stdout": "gcc -O0 -c main.c -o main.o\ngcc -O0 -c helper.c -o helper.o\ngcc -O0 main.o helper.o -o app\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "make",
+        "verify"
+      ],
+      "returncode": 0,
+      "stdout": "test \"$(./app)\" = \"$(cat expected.txt)\"\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "./app"
+      ],
+      "returncode": 0,
+      "stdout": "25\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "make",
+        "app"
+      ],
+      "returncode": 0,
+      "stdout": "gcc -O0 -c main.c -o main.o\ngcc -O0 main.o helper.o -o app\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "./app"
+      ],
+      "returncode": 0,
+      "stdout": "27\n",
+      "stderr": ""
+    }
+  ]
+}

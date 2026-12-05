@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "trace-e13-a07-6415b24606504c01a6e816778ea84af2",
+  "job_type": "INCREMENTAL_CHECK",
+  "input": {
+    "repository": {
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git",
+      "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632"
+    },
+    "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+    "environment": {
+      "image": "course-e11:241098114-20261128-01",
+      "project_root": "/workspace/project"
+    },
+    "build": {
+      "clean_command": "make clean",
+      "build_command": "make app",
+      "verify_command": "make verify",
+      "timeout_seconds": 900
+    },
+    "configuration_id": "e13-a07-calibration-gcc-o0",
+    "defined_by": "A07",
+    "idempotency_key": "trace-e13-a07-6415b24606504c01a6e816778ea84af2-incremental",
+    "base_commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+    "baseline": {
+      "commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+      "configuration_id": "e13-a07-calibration-gcc-o0",
+      "actual_graph_uri": "artifact://pair07/job-6b15a67c5ab749ac9762278d173a0b66/cache.json",
+      "sha256": "568930b5a0c7e1fa2ba7ff6965fa17d6b87090e7ffdb7af857c63ac0aeb5fd5e"
+    }
+  }
+}

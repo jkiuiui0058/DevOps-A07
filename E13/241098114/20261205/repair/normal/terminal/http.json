@@ -1,0 +1,14 @@
+{
+  "service": "mdfixer",
+  "path": "/v1/jobs/job-21f2936130be4ea8bec096513c9ac125",
+  "authenticated": true,
+  "http_status": 200,
+  "elapsed_s": 0.109,
+  "recorded_at": "2026-12-05T08:32:24.831728+00:00",
+  "body_sha256": "04cdd8a20966d4ed594d406754ba4959b157d2eff932b5b0440221779063556f",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:32:24 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "trace_id": "trace-e13-a07-d7136b58c56546d09043583601f14864",
+  "phase": "repair",
+  "base": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+  "target": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "checks": {
+    "normal": {
+      "job_id": "job-21f2936130be4ea8bec096513c9ac125",
+      "status": "SUCCEEDED",
+      "error": null,
+      "output": {
+        "accepted": false,
+        "git_patch": "",
+        "recheck": {
+          "build": {
+            "command": "make clean && make app",
+            "log": "$ make clean && make app\nrm -f app main.o helper.o\ngcc -O0 -c main.c -o main.o\ngcc -O0 -c helper.c -o helper.o\ngcc -O0 main.o helper.o -o app",
+            "ok": true
+          },
+          "detection": {
+            "message": "no MISSING findings remain; REDUNDANT findings preserved",
+            "missing_remaining": [],
+            "ok": true,
+            "redundant_missing": []
+          },
+          "incremental": {
+            "build_ok": true,
+            "error": "expected '5', observed '27'",
+            "expected_output": "5",
+            "header_change": true,
+            "observed_output": "27",
+            "ok": false,
+            "program_ok": false,
+            "rebuilt": true
+          },
+          "test": {
+            "command": "./app",
+            "expected_output": "25",
+            "log": "$ ./app\n25",
+            "observed_output": "25",
+            "ok": true
+          }
+        },
+        "rejected_candidates": [
+          {
+            "patch": "diff --git a/Makefile b/Makefile\n--- a/Makefile\n+++ b/Makefile\n@@ -5,7 +5,7 @@\n app: main.o helper.o\n \t$(CC) $(CFLAGS) main.o helper.o -o app\n \n-main.o: main.c sensor.h\n+main.o: main.c sensor.h policy.h\n \t$(CC) $(CFLAGS) -c main.c -o main.o\n \n helper.o: helper.c sensor.h\n",
+            "reason": "expected '5', observed '27'"
+          }
+        ],
+        "style_description": "direct: append to the existing target prerequisites; preserve variable references and existing dependencies",
+        "validation": {
+          "build": true,
+          "header_change": true,
+          "no_missing": true,
+          "patch_applies": true,
+          "redundant_preserved": true,
+          "test": true
+        }
+      }
+    },
+    "idempotency_reuse": {
+      "http": 202,
+      "same_job_id": true
+    },
+    "idempotency_conflict": {
+      "http": 409,
+      "body": {
+        "error": {
+          "code": "IDEMPOTENCY_CONFLICT",
+          "message": "idempotency_key was already used with a different input"
+        }
+      }
+    }
+  }
+}

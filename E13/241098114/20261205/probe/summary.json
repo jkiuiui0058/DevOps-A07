@@ -1,0 +1,12 @@
+{
+  "trace_id": "trace-e13-a07-2e3606355f47412482bd137dc443abd5",
+  "phase": "probe",
+  "base": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+  "target": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "checks": {
+    "draft_unauthenticated": 401,
+    "draft_authenticated": 200,
+    "mdfixer_unauthenticated": 401,
+    "mdfixer_authenticated": 200
+  }
+}

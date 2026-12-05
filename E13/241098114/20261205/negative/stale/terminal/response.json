@@ -1,0 +1,48 @@
+{
+  "error": {
+    "code": "REPAIR_6002",
+    "details": {},
+    "message": "STALE_REPORT: report commit does not match project HEAD"
+  },
+  "execution": {
+    "attempts": 1,
+    "created_at": "2026-12-05T08:33:44Z",
+    "finished_at": "2026-12-05T08:34:07Z",
+    "queued_at": "2026-12-05T08:33:44Z",
+    "runner": "7ab1a9747578",
+    "started_at": "2026-12-05T08:33:44Z"
+  },
+  "input": {
+    "commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+    "env": {
+      "build": "make clean && make app",
+      "verify": "./app",
+      "verify_expected_output": "25"
+    },
+    "idempotency_key": "trace-e13-a07-9a4158ca05db4dc8a65365a136473c77-stale",
+    "makefile": "Makefile",
+    "md_report_sha256": "7a0e0889b8e4fd4f72e1157c0984efbc349f92a519d08fe8727a395cd7485ca5",
+    "md_report_uri": "artifact://pair07/job-5bf4cf1c2e854b97bfbbe9e57026fd2e/report.json",
+    "recheck": {
+      "expected_output": "27",
+      "header": "policy.h",
+      "macro": "POLICY_CORRECTION",
+      "new_value": "5",
+      "old_value": "3",
+      "program": "./app",
+      "target": "app",
+      "timeout_seconds": 120
+    },
+    "repository": {
+      "commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git"
+    },
+    "time_limit": 600
+  },
+  "job_id": "job-668f9ebb547d4af5910f9ea2201d81ab",
+  "job_type": "REPAIR",
+  "output": null,
+  "schema_version": "1.0",
+  "status": "FAILED",
+  "trace_id": "trace-e13-a07-9a4158ca05db4dc8a65365a136473c77"
+}

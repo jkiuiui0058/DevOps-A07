@@ -1,0 +1,14 @@
+{
+  "service": "draft",
+  "path": "/v1/dockerfile-jobs",
+  "authenticated": true,
+  "http_status": 202,
+  "elapsed_s": 0.11,
+  "recorded_at": "2026-12-05T08:39:02.793217+00:00",
+  "body_sha256": "47cd47e238224a0fb8fa28098b09fe6d5fb4535723715841ceb27bb46c4671ad",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:39:02 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "provider": "A07 / 241098114",
+  "executor": "A07 / 241098114 tests hosted B07 services",
+  "project": "sensor calibration",
+  "repository_url": "https://github.com/jkiuiui0058/DevOps-A07.git",
+  "branch": "sample/e13-a07-calibration",
+  "base": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+  "target": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "configuration_id": "e13-a07-calibration-gcc-o0",
+  "clean_command": "make clean",
+  "build_command": "make app",
+  "verify_command": "make verify",
+  "program": "./app",
+  "base_output": "22",
+  "target_output": "25",
+  "base_findings": [],
+  "target_findings": [["MISSING", "main.o", "policy.h"]],
+  "dockerfile": "Dockerfile",
+  "recheck": {
+    "header": "policy.h",
+    "macro": "POLICY_CORRECTION",
+    "old_value": "3",
+    "new_value": "5",
+    "target": "app",
+    "program": "./app",
+    "expected_output": "27"
+  },
+  "scope": "A07-maintained course project; two C sources, local headers, GCC and explicit Make rules"
+}

@@ -1,0 +1,14 @@
+{
+  "service": "mdfixer",
+  "path": "/v1/repair-jobs",
+  "authenticated": true,
+  "http_status": 202,
+  "elapsed_s": 3.141,
+  "recorded_at": "2026-12-05T08:33:44.865696+00:00",
+  "body_sha256": "3d55e8b62a7f39257f7d0aab7b1b85733a2fa1926e708abe244284838e2a1150",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:33:44 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

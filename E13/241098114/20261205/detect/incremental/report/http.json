@@ -1,0 +1,15 @@
+{
+  "service": "a07",
+  "path": "/v1/artifacts/pair07/job-5bf4cf1c2e854b97bfbbe9e57026fd2e/report.json",
+  "authenticated": true,
+  "http_status": 200,
+  "elapsed_s": 0.109,
+  "recorded_at": "2026-12-05T08:44:18.464032+00:00",
+  "body_sha256": "7a0e0889b8e4fd4f72e1157c0984efbc349f92a519d08fe8727a395cd7485ca5",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:44:18 GMT",
+    "Content-Type": "application/json",
+    "X-Artifact-Sha256": "7a0e0889b8e4fd4f72e1157c0984efbc349f92a519d08fe8727a395cd7485ca5"
+  }
+}

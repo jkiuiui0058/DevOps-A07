@@ -1,0 +1,14 @@
+{
+  "service": "mdfixer",
+  "path": "/health",
+  "authenticated": false,
+  "http_status": 401,
+  "elapsed_s": 0.094,
+  "recorded_at": "2026-12-05T08:30:59.287987+00:00",
+  "body_sha256": "b040e5d5bbdb37957e773627aa09416c9326eea6d0a0f3b5c504b629b1f22a7a",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:30:59 GMT",
+    "Content-Type": "text/html"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "trace-e13-a07-10a24cb1c2ab4c88b33afc829f100cd2",
+  "job_type": "DRAFT",
+  "input": {
+    "repository": {
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git",
+      "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632"
+    },
+    "build": {
+      "command": "make app",
+      "workdir": "/workspace/project"
+    },
+    "verify": {
+      "command": "./app",
+      "expected_output": "25"
+    },
+    "max_iterations": 1,
+    "time_limit": 900,
+    "idempotency_key": "trace-e13-a07-10a24cb1c2ab4c88b33afc829f100cd2-recovery"
+  }
+}

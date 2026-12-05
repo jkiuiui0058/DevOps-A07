@@ -1,0 +1,48 @@
+{
+  "error": null,
+  "execution": {
+    "attempts": 1,
+    "created_at": "2026-12-05T08:32:20Z",
+    "finished_at": "2026-12-05T08:38:59Z",
+    "queued_at": "2026-12-05T08:32:20Z",
+    "runner": "f68c7609f4ac",
+    "started_at": "2026-12-05T08:32:20Z"
+  },
+  "input": {
+    "build": {
+      "command": "make app",
+      "workdir": "/workspace/project"
+    },
+    "idempotency_key": "trace-e13-a07-10a24cb1c2ab4c88b33afc829f100cd2-normal",
+    "max_iterations": 1,
+    "repository": {
+      "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git"
+    },
+    "time_limit": 900,
+    "verify": {
+      "command": "./app",
+      "expected_output": "25"
+    }
+  },
+  "job_id": "job-c00e378e8355421d84ddb21a443c8cb8",
+  "job_type": "DRAFT",
+  "output": {
+    "dockerfile": "FROM gcc:13-bookworm\nWORKDIR /workspace/project\nCOPY . .\nRUN make clean && make app && make verify\nCMD [\"./app\"]\n",
+    "final_build": "success",
+    "final_verify": "verify command exited 0",
+    "image_ref": "b07-draft:job-c00e378e8355421d84ddb21a443c8cb8-1",
+    "rounds": [
+      {
+        "changes": "candidate from round 1",
+        "iteration": 1,
+        "log": "$ make app\nmake: 'app' is up to date.\n\n$ ./app\n25\n",
+        "log_file": "logs/round-01-verify.log",
+        "rationale": "build and verify commands exited with 0"
+      }
+    ]
+  },
+  "schema_version": "1.0",
+  "status": "SUCCEEDED",
+  "trace_id": "trace-e13-a07-10a24cb1c2ab4c88b33afc829f100cd2"
+}

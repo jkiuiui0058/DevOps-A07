@@ -1,0 +1,146 @@
+{
+  "trace_id": "trace-e13-a07-9a4158ca05db4dc8a65365a136473c77",
+  "phase": "negative",
+  "base": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+  "target": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "checks": {
+    "stale": {
+      "job_id": "job-668f9ebb547d4af5910f9ea2201d81ab",
+      "status": "FAILED",
+      "error": {
+        "code": "REPAIR_6002",
+        "details": {},
+        "message": "STALE_REPORT: report commit does not match project HEAD"
+      },
+      "output": null
+    },
+    "hash": {
+      "job_id": "job-26c4b96de5c2481cacdf7f53ced9cf41",
+      "status": "FAILED",
+      "error": {
+        "code": "REPAIR_6004",
+        "details": {},
+        "message": "report artifact SHA256 mismatch"
+      },
+      "output": null
+    },
+    "timeout": {
+      "job_id": "job-7916626ed82a440389e0d59c6320b722",
+      "status": "TIMED_OUT",
+      "error": {
+        "code": "EXEC_4002",
+        "details": {},
+        "message": "git clone timed out"
+      },
+      "output": null
+    },
+    "verify-reject": {
+      "job_id": "job-86d5ccf1f03a4d058a1631a2c296d263",
+      "status": "SUCCEEDED",
+      "error": null,
+      "output": {
+        "accepted": false,
+        "git_patch": "",
+        "recheck": {
+          "build": {
+            "command": "make clean && make app",
+            "log": "$ make clean && make app\nrm -f app main.o helper.o\ngcc -O0 -c main.c -o main.o\ngcc -O0 -c helper.c -o helper.o\ngcc -O0 main.o helper.o -o app",
+            "ok": true
+          },
+          "detection": {
+            "message": "NOT_RUN: verify failed",
+            "missing_remaining": [],
+            "ok": false,
+            "redundant_missing": []
+          },
+          "incremental": {
+            "build_ok": false,
+            "error": "NOT_RUN",
+            "expected_output": "27",
+            "header_change": false,
+            "observed_output": "",
+            "ok": false,
+            "program_ok": false,
+            "rebuilt": false
+          },
+          "test": {
+            "command": "./app",
+            "expected_output": "999",
+            "log": "$ ./app\n25",
+            "observed_output": "25",
+            "ok": false
+          }
+        },
+        "rejected_candidates": [
+          {
+            "patch": "diff --git a/Makefile b/Makefile\n--- a/Makefile\n+++ b/Makefile\n@@ -5,7 +5,7 @@\n app: main.o helper.o\n \t$(CC) $(CFLAGS) main.o helper.o -o app\n \n-main.o: main.c sensor.h\n+main.o: main.c sensor.h policy.h\n \t$(CC) $(CFLAGS) -c main.c -o main.o\n \n helper.o: helper.c sensor.h\n",
+            "reason": "verify output mismatch: expected '999', got '25'"
+          }
+        ],
+        "style_description": "direct: append to the existing target prerequisites; preserve variable references and existing dependencies",
+        "validation": {
+          "build": true,
+          "header_change": false,
+          "no_missing": false,
+          "patch_applies": true,
+          "redundant_preserved": false,
+          "test": false
+        }
+      }
+    },
+    "recovery": {
+      "job_id": "job-af48b64a95cc402bbdb463a3cd03dd73",
+      "status": "SUCCEEDED",
+      "error": null,
+      "output": {
+        "accepted": false,
+        "git_patch": "",
+        "recheck": {
+          "build": {
+            "command": "make clean && make app",
+            "log": "$ make clean && make app\nrm -f app main.o helper.o\ngcc -O0 -c main.c -o main.o\ngcc -O0 -c helper.c -o helper.o\ngcc -O0 main.o helper.o -o app",
+            "ok": true
+          },
+          "detection": {
+            "message": "no MISSING findings remain; REDUNDANT findings preserved",
+            "missing_remaining": [],
+            "ok": true,
+            "redundant_missing": []
+          },
+          "incremental": {
+            "build_ok": true,
+            "error": "expected '5', observed '27'",
+            "expected_output": "5",
+            "header_change": true,
+            "observed_output": "27",
+            "ok": false,
+            "program_ok": false,
+            "rebuilt": true
+          },
+          "test": {
+            "command": "./app",
+            "expected_output": "25",
+            "log": "$ ./app\n25",
+            "observed_output": "25",
+            "ok": true
+          }
+        },
+        "rejected_candidates": [
+          {
+            "patch": "diff --git a/Makefile b/Makefile\n--- a/Makefile\n+++ b/Makefile\n@@ -5,7 +5,7 @@\n app: main.o helper.o\n \t$(CC) $(CFLAGS) main.o helper.o -o app\n \n-main.o: main.c sensor.h\n+main.o: main.c sensor.h policy.h\n \t$(CC) $(CFLAGS) -c main.c -o main.o\n \n helper.o: helper.c sensor.h\n",
+            "reason": "expected '5', observed '27'"
+          }
+        ],
+        "style_description": "direct: append to the existing target prerequisites; preserve variable references and existing dependencies",
+        "validation": {
+          "build": true,
+          "header_change": true,
+          "no_missing": true,
+          "patch_applies": true,
+          "redundant_preserved": true,
+          "test": true
+        }
+      }
+    }
+  }
+}

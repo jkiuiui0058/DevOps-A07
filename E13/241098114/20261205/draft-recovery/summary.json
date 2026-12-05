@@ -1,0 +1,29 @@
+{
+  "trace_id": "trace-e13-a07-2959f39fff3b41889e31a6c724d46c87",
+  "phase": "draft-recovery",
+  "base": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+  "target": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "checks": {
+    "recovery": {
+      "job_id": "job-c5e8586f1d8e49c69f8a82e692a3b435",
+      "status": "SUCCEEDED",
+      "error": null,
+      "output": {
+        "dockerfile": "FROM gcc:13-bookworm\nWORKDIR /workspace/project\nCOPY . .\nRUN make clean && make app && make verify\nCMD [\"./app\"]\n",
+        "final_build": "success",
+        "final_verify": "verify command exited 0",
+        "image_ref": "b07-draft:job-c5e8586f1d8e49c69f8a82e692a3b435-1",
+        "rounds": [
+          {
+            "changes": "candidate from round 1",
+            "iteration": 1,
+            "log": "$ make app\nmake: 'app' is up to date.\n\n$ ./app\n25\n",
+            "log_file": "logs/round-01-verify.log",
+            "rationale": "build and verify commands exited with 0"
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Existing Dockerfile, max_iterations=1; no LLM generation or repair claim"
+}

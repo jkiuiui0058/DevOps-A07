@@ -1,0 +1,14 @@
+{
+  "service": "a07",
+  "path": "/v1/full-check-jobs",
+  "authenticated": true,
+  "http_status": 202,
+  "elapsed_s": 0.125,
+  "recorded_at": "2026-12-05T08:30:59.092618+00:00",
+  "body_sha256": "547c6e2c0d9332645339a3ce3a4882f94786238f91ac8d4d0be0bea965c74994",
+  "redacted": false,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 08:30:58 GMT",
+    "Content-Type": "application/json; charset=utf-8"
+  }
+}

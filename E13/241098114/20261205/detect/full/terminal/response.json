@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "trace-e13-a07-6415b24606504c01a6e816778ea84af2",
+  "job_type": "FULL_CHECK",
+  "input": {
+    "repository": {
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git",
+      "commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6"
+    },
+    "commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+    "environment": {
+      "image": "course-e11:241098114-20261128-01",
+      "project_root": "/workspace/project"
+    },
+    "build": {
+      "clean_command": "make clean",
+      "build_command": "make app",
+      "verify_command": "make verify",
+      "timeout_seconds": 900
+    },
+    "configuration_id": "e13-a07-calibration-gcc-o0",
+    "defined_by": "A07",
+    "idempotency_key": "trace-e13-a07-6415b24606504c01a6e816778ea84af2-full"
+  },
+  "job_id": "job-6b15a67c5ab749ac9762278d173a0b66",
+  "status": "SUCCEEDED",
+  "execution": {
+    "created_at": "2026-12-05T08:30:58.947390+00:00",
+    "started_at": "2026-12-05T08:30:58.947742+00:00",
+    "finished_at": "2026-12-05T08:31:02.102177+00:00"
+  },
+  "output": {
+    "reused": [],
+    "refreshed": [
+      "main.o",
+      "helper.o"
+    ],
+    "added": [],
+    "resolved": [],
+    "comparison": {
+      "actual_equal": true,
+      "declared_equal": true,
+      "findings_equal": true
+    },
+    "patch_sha256": null,
+    "commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+    "artifacts": {
+      "report.json": {
+        "uri": "artifact://pair07/job-6b15a67c5ab749ac9762278d173a0b66/report.json",
+        "sha256": "562bb7027314719aef763692c96ac5a68e7c427e03798283ace7efe8954fe4e7",
+        "bytes": 301
+      },
+      "cache.json": {
+        "uri": "artifact://pair07/job-6b15a67c5ab749ac9762278d173a0b66/cache.json",
+        "sha256": "568930b5a0c7e1fa2ba7ff6965fa17d6b87090e7ffdb7af857c63ac0aeb5fd5e",
+        "bytes": 1379
+      },
+      "evidence.tar.gz": {
+        "uri": "artifact://pair07/job-6b15a67c5ab749ac9762278d173a0b66/evidence.tar.gz",
+        "sha256": "b2f9c7fad403a4d0c4e4308002b3d171f64f062a1afdb8844cfcbd95e4b99f02",
+        "bytes": 18703
+      }
+    }
+  },
+  "error": null
+}

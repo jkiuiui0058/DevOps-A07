@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "trace_id": "trace-e13-a07-6415b24606504c01a6e816778ea84af2",
+  "job_type": "INCREMENTAL_CHECK",
+  "input": {
+    "repository": {
+      "url": "https://github.com/jkiuiui0058/DevOps-A07.git",
+      "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632"
+    },
+    "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+    "environment": {
+      "image": "course-e11:241098114-20261128-01",
+      "project_root": "/workspace/project"
+    },
+    "build": {
+      "clean_command": "make clean",
+      "build_command": "make app",
+      "verify_command": "make verify",
+      "timeout_seconds": 900
+    },
+    "configuration_id": "e13-a07-calibration-gcc-o0",
+    "defined_by": "A07",
+    "idempotency_key": "trace-e13-a07-6415b24606504c01a6e816778ea84af2-incremental",
+    "base_commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+    "baseline": {
+      "commit": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+      "configuration_id": "e13-a07-calibration-gcc-o0",
+      "actual_graph_uri": "artifact://pair07/job-6b15a67c5ab749ac9762278d173a0b66/cache.json",
+      "sha256": "568930b5a0c7e1fa2ba7ff6965fa17d6b87090e7ffdb7af857c63ac0aeb5fd5e"
+    }
+  },
+  "job_id": "job-5bf4cf1c2e854b97bfbbe9e57026fd2e",
+  "status": "SUCCEEDED",
+  "execution": {
+    "created_at": "2026-12-05T08:31:03.469862+00:00",
+    "started_at": "2026-12-05T08:31:03.470181+00:00",
+    "finished_at": "2026-12-05T08:31:06.203803+00:00"
+  },
+  "output": {
+    "reused": [],
+    "refreshed": [
+      "main.o",
+      "helper.o"
+    ],
+    "added": [
+      [
+        "MISSING",
+        "main.o",
+        "policy.h"
+      ]
+    ],
+    "resolved": [],
+    "comparison": {
+      "actual_equal": true,
+      "declared_equal": true,
+      "findings_equal": true
+    },
+    "patch_sha256": null,
+    "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+    "artifacts": {
+      "report.json": {
+        "uri": "artifact://pair07/job-5bf4cf1c2e854b97bfbbe9e57026fd2e/report.json",
+        "sha256": "7a0e0889b8e4fd4f72e1157c0984efbc349f92a519d08fe8727a395cd7485ca5",
+        "bytes": 702
+      },
+      "cache.json": {
+        "uri": "artifact://pair07/job-5bf4cf1c2e854b97bfbbe9e57026fd2e/cache.json",
+        "sha256": "522df271d6b08cfd2660f89312a0a203180842fc0219e70588268bb850148c22",
+        "bytes": 1734
+      },
+      "evidence.tar.gz": {
+        "uri": "artifact://pair07/job-5bf4cf1c2e854b97bfbbe9e57026fd2e/evidence.tar.gz",
+        "sha256": "59958230376f60747a29c608b496924a12d353cd90f9b2d6e7cd0298c26c2654",
+        "bytes": 19083
+      }
+    }
+  },
+  "error": null
+}

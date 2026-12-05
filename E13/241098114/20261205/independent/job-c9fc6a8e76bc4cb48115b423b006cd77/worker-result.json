@@ -1,0 +1,18 @@
+{
+  "status": "SUCCEEDED",
+  "output": {
+    "reused": [],
+    "refreshed": [
+      "main.o",
+      "helper.o"
+    ],
+    "added": [],
+    "resolved": [],
+    "comparison": {
+      "actual_equal": true,
+      "declared_equal": true,
+      "findings_equal": true
+    },
+    "patch_sha256": "c80b1b858fa113c6d6e208ea494f507b9f964f5c6567c684519d295d0b9c2188"
+  }
+}

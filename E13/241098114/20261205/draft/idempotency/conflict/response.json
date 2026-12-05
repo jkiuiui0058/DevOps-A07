@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "IDEMPOTENCY_CONFLICT",
+    "message": "idempotency_key was already used with a different input"
+  }
+}

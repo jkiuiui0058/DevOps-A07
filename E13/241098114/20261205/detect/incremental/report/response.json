@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "url": "https://github.com/jkiuiui0058/DevOps-A07.git",
+    "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632"
+  },
+  "configuration_id": "e13-a07-calibration-gcc-o0",
+  "producer_job_id": "job-5bf4cf1c2e854b97bfbbe9e57026fd2e",
+  "findings": [
+    {
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "policy.h",
+      "finding_id": "finding-1",
+      "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+      "configuration_id": "e13-a07-calibration-gcc-o0",
+      "detector": "ECHECKER",
+      "position": {
+        "file": "Makefile",
+        "line": 8,
+        "declaration": "main.o: main.c sensor.h"
+      }
+    }
+  ]
+}

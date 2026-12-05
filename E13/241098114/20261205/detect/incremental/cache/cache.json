@@ -1,0 +1,83 @@
+{
+  "schema_version": "e8e10-1",
+  "profile": "GCC_LOCAL_HEADERS_EXPLICIT_MAKE",
+  "commit": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "key": {
+    "directives": {
+      "helper.c": [
+        "#include \"sensor.h\""
+      ],
+      "main.c": [
+        "#include <stdio.h>",
+        "#include \"sensor.h\"",
+        "#include \"policy.h\""
+      ],
+      "policy.h": [
+        "#ifndef POLICY_H",
+        "#define POLICY_H",
+        "#define POLICY_CORRECTION 3",
+        "#endif"
+      ],
+      "sensor.h": [
+        "#ifndef SENSOR_H",
+        "#define SENSOR_H",
+        "#define RAW_READING 20",
+        "#define SENSOR_OFFSET 2",
+        "#endif"
+      ]
+    },
+    "recipes": [
+      "\t$(CC) $(CFLAGS) main.o helper.o -o app",
+      "\t$(CC) $(CFLAGS) -c main.c -o main.o",
+      "\t$(CC) $(CFLAGS) -c helper.c -o helper.o",
+      "\ttest \"$$(./app)\" = \"$$(cat expected.txt)\"",
+      "\trm -f app main.o helper.o"
+    ],
+    "flags": "-O0",
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+  },
+  "actual": {
+    "main.o": [
+      "main.c",
+      "policy.h",
+      "sensor.h"
+    ],
+    "helper.o": [
+      "helper.c",
+      "sensor.h"
+    ]
+  },
+  "declared": {
+    "main.o": [
+      "main.c",
+      "sensor.h"
+    ],
+    "helper.o": [
+      "helper.c",
+      "sensor.h"
+    ]
+  },
+  "findings": [
+    {
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "policy.h"
+    }
+  ],
+  "added": [
+    [
+      "MISSING",
+      "main.o",
+      "policy.h"
+    ]
+  ],
+  "resolved": [],
+  "refreshed": [
+    "main.o",
+    "helper.o"
+  ],
+  "reused": [],
+  "elapsed_s": 0.016931110993027687,
+  "configuration_id": "e13-a07-calibration-gcc-o0",
+  "repository_url": "https://github.com/jkiuiui0058/DevOps-A07.git"
+}

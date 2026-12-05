@@ -1,0 +1,11 @@
+{
+  "trace_id": "trace-e13-a07-6415b24606504c01a6e816778ea84af2",
+  "phase": "detect",
+  "base": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+  "target": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "checks": {
+    "full": "SUCCEEDED",
+    "incremental": "SUCCEEDED",
+    "expected_findings_match": true
+  }
+}
