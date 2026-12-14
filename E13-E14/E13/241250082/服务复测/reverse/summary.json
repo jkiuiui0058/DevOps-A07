@@ -1,0 +1,14 @@
+{
+  "source": "A07 Issue #19 B07 retest",
+  "executor": "241250082 downloads and verifies recorded artifacts; no new job submitted",
+  "verified": {
+    "full": {
+      "job_id": "job-c6d9177d4a074269a166fdfbb16a69f9",
+      "artifacts_verified": 3
+    },
+    "incremental": {
+      "job_id": "job-05c9725498dc4fff962a454fa861a66a",
+      "artifacts_verified": 3
+    }
+  }
+}

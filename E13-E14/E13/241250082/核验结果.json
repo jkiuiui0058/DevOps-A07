@@ -1,0 +1,12 @@
+{
+  "executor": "241250082",
+  "recorded_evidence_verified": true,
+  "new_repair_job": "job-9cd7a98585e8416fb1c4e1c4099303cc",
+  "patch_sha256": "c80b1b858fa113c6d6e208ea494f507b9f964f5c6567c684519d295d0b9c2188",
+  "reverse_artifacts_verified": 6,
+  "private_value_scan": "passed",
+  "e13_gate_passed": false,
+  "e14_rc_released": false,
+  "limits": "记录核验通过不代表完整 C1-C8、教师隐藏测试、CI 和四服务 E14 已验收。",
+  "files": 156
+}

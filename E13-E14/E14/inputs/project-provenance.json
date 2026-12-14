@@ -1,0 +1,8 @@
+{
+  "original_base": "cdc3c99870aeee0578cbd98302a5acca67869ba6",
+  "original_target": "eaf7106a66068044d9b42d7fc199f5c24673e632",
+  "derived_base": "0ce0b6031060d2cbdd16168f17a9f72e9bf732c9",
+  "derived_target": "726789e10fb689373e7426bd479e653df1054714",
+  "change": "Add Dockerfile.broken for teaching DRAFT replay; original C/Make changes retained",
+  "executor": "241250082"
+}
