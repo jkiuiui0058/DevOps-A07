@@ -1,0 +1,11 @@
+{
+  "scope": "A07 group E13-E14 experiment evidence",
+  "files_checked": 22,
+  "e14_artifact_hashes_verified": 498,
+  "private_value_scan": "passed",
+  "markdown_entry_links": "passed",
+  "formal_rc_released": false,
+  "repository_index_files": 22,
+  "repository_index_scope": "Reports, input sources, key requests, terminal responses, patches and verification summaries.",
+  "full_local_files_checked": 1170
+}
