@@ -64,8 +64,8 @@ class StudentE10C241250082(unittest.TestCase):
                 self.assertEqual(report['declared'], expected_declared)
                 self.assertEqual(self.findings(report), expected_findings)
 
-            self.assertEqual(inc['reused'], [])
-            self.assertEqual(set(inc['refreshed']), {'main.o', 'helper.o'})
+            self.assertEqual(inc['reused'], ['helper.o'])
+            self.assertEqual(inc['refreshed'], ['main.o'])
             self.assertEqual(inc['added'], [
                 ['MISSING', 'main.o', 'alternate.h'],
             ])

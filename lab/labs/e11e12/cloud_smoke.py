@@ -74,7 +74,8 @@ def main():
         fetch_artifact(client, states[name]['output']['artifacts']['report.json'], out / (name + '-report.json'))
         if name == 'include':
             inc_request = req
-    assert states['include']['output']['refreshed'] == ['main.o', 'helper.o']
+    assert states['include']['output']['refreshed'] == ['main.o']
+    assert states['include']['output']['reused'] == ['helper.o']
     assert states['body']['output']['reused'] == ['main.o', 'helper.o']
     repeated = client.json('/v1/full-check-jobs', full_request)
     assert repeated['job_id'] == full['job_id']

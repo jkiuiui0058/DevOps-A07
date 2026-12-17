@@ -101,16 +101,28 @@ def declarations(p):
 
 def scan(p, old=None):
     start=time.perf_counter(); declared,commands=compilation_rules(p)
-    flags=[' '.join(args) for source,args in commands.values()]
-    flags=flags[0] if len(set(flags))==1 else flags
-    # Conservative invalidation: all local preprocessor lines, source set and recipes.
-    files={x.name:x.read_text() for x in sorted(p.glob('*')) if x.suffix in ['.c','.h']}
-    key={'directives':{n:[l for l in t.splitlines() if l.lstrip().startswith('#')] for n,t in files.items()},
-         'recipes':[l for l in (p/'Makefile').read_text().splitlines() if l.startswith('\t')],
-         'flags':flags,'commands':commands,'compiler':run(['gcc','--version'],p).splitlines()[0]}
+    def directives(text):
+        # C translation phase 2 joins physical lines before comments/directives.
+        text=re.sub(r'\\\n','',text)
+        text=re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*',
+                    lambda m: re.sub(r'[^\n]',' ',m[0]) if m[0].startswith(('/*','//')) else m[0],
+                    text,flags=re.S)
+        return [line for line in text.splitlines() if line.lstrip().startswith(('#','%:'))]
+    files={x.relative_to(p).as_posix():directives(x.read_text())
+           for x in sorted(p.rglob('*')) if x.is_file() and x.suffix in ['.c','.h'] and '.git' not in x.relative_to(p).parts}
+    key={'cache_version':2,'directives':files,'headers':sorted(n for n in files if n.endswith('.h')),
+         'commands':commands,'compiler':[shutil.which('gcc'),run(['gcc','--version'],p)]}
+    cached=old.get('key',{}) if isinstance(old,dict) else {}
+    compatible=(isinstance(cached,dict) and cached.get('cache_version')==2 and cached.get('headers')==key['headers']
+                and cached.get('compiler')==key['compiler']
+                and isinstance(cached.get('commands'),dict) and isinstance(cached.get('directives'),dict)
+                and isinstance(old.get('actual'),dict))
     actual={}; refreshed=[]; reused=[]
     for target,(source,args) in commands.items():
-        if old and old['key']==key and target in old['actual']:
+        deps=old['actual'].get(target) if compatible else None
+        if (isinstance(deps,list) and source in deps and all(isinstance(d,str) for d in deps)
+                and cached['commands'].get(target)==commands[target]
+                and all(d in files and d in cached['directives'] and files[d]==cached['directives'][d] for d in deps)):
             actual[target]=old['actual'][target]; reused.append(target)
         else:
             output=run(['gcc',*args,'-MM','-MT',target,source],p)
@@ -121,7 +133,7 @@ def scan(p, old=None):
         for kind,edges in [('MISSING',set(actual[t])-set(declared[t])),('REDUNDANT',set(declared[t])-set(actual[t]))]:
             findings.extend({'type':kind,'target':t,'dependency':d} for d in sorted(edges))
     current={ (f['type'],f['target'],f['dependency']) for f in findings}
-    previous={ (f['type'],f['target'],f['dependency']) for f in old['findings']} if old else set()
+    previous={ (f['type'],f['target'],f['dependency']) for f in old.get('findings',[])} if old else set()
     return {'schema_version':'e8e10-1','profile':'GCC_LOCAL_HEADERS_EXPLICIT_MAKE',
             'commit':run(['git','rev-parse','HEAD'],p).strip(),'key':key,'actual':actual,'declared':declared,
             'findings':findings,'added':[list(x) for x in sorted(current-previous)],
@@ -218,9 +230,10 @@ def demo(stage,out,track):
             commit(p,'C3 repair declarations');save(out/'C3.json',scan(p,two))
         else:
             for style in ['direct','macro','mixed']:
-                q=out/style;fixture(q,style);r=scan(q);diff,edits=patch(q,r)
+                q=out/style;fixture(q,style);r=scan(q);original=(q/'Makefile').read_text();diff,edits=patch(q,r)
                 (out/(style+'.patch')).write_text(diff);save(out/(style+'-plan.json'),edits)
-                assert (q/'Makefile').read_text().find('config.h')<0
+                assert (q/'Makefile').read_text()==original, 'patch generation changed its input'
+                assert any(e['target']=='main.o' and e['dependency']=='config.h' for e in edits)
         return
     rows=[]
     if track=='A':

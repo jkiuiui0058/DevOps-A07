@@ -194,8 +194,8 @@ def main():
     include_result = execute(repo, base, include, out / 'include-change')
     body_result = execute(repo, base, body, out / 'personal-body-change')
     negatives = rejection_checks(out / 'include-change/full-check.json', base, out / 'contract-rejections')
-    assert include_result['refreshed'] == ['main.o', 'helper.o']
-    assert include_result['reused'] == []
+    assert include_result['refreshed'] == ['main.o']
+    assert include_result['reused'] == ['helper.o']
     assert include_result['added'] == [['MISSING', 'main.o', 'extra.h']]
     assert body_result['reused'] == ['main.o', 'helper.o']
     assert body_result['refreshed'] == []
