@@ -36,7 +36,7 @@ def repair_report(project, request, current, job_id):
 def detect(work):
     # Imports live in the toolchain container, not the HTTP host process.
     from e11_a import project_graph, findings
-    from lab import scan
+    from lab import declarations, scan
 
     request = json.loads((work / 'request.json').read_text())
     data = request['input']
@@ -47,8 +47,7 @@ def detect(work):
         for flags in (['--check'], []):
             subprocess.run(['git', 'apply', *flags, str(candidate)], cwd=project, check=True,
                            capture_output=True, text=True, timeout=30)
-    if {p.name for p in project.glob('*.c')} != {'main.c', 'helper.c'}:
-        raise ValueError('UNSUPPORTED: teaching profile requires main.c and helper.c at repository root')
+    declared_targets, _ = declarations(project)
     if any(p.is_symlink() for p in project.rglob('*')):
         raise ValueError('UNSUPPORTED: symlink in repository')
     timeout = data['build'].get('timeout_seconds', 120)
@@ -60,8 +59,8 @@ def detect(work):
         raise TimeoutError(reference.get('error', 'Full scan timed out'))
     if reference['status'] != 'SUCCEEDED':
         raise ValueError(reference.get('error', 'FULL_CHECK_FAILED'))
-    actual = project_graph(json.loads((evidence / 'full/actual-graph.json').read_text()))
-    declared = project_graph(json.loads((evidence / 'full/declared-graph.json').read_text()))
+    actual = project_graph(json.loads((evidence / 'full/actual-graph.json').read_text()), declared_targets)
+    declared = project_graph(json.loads((evidence / 'full/declared-graph.json').read_text()), declared_targets)
     if request['job_type'] == 'INCREMENTAL_CHECK':
         old = json.loads((work / 'baseline.json').read_text())
         if (old['commit'] != data['base_commit'] or old['configuration_id'] != data['configuration_id']
