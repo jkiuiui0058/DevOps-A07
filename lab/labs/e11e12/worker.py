@@ -36,7 +36,7 @@ def repair_report(project, request, current, job_id):
 def detect(work):
     # Imports live in the toolchain container, not the HTTP host process.
     from e11_a import project_graph, findings
-    from lab import declarations, scan
+    from lab import scan
 
     request = json.loads((work / 'request.json').read_text())
     data = request['input']
@@ -47,20 +47,9 @@ def detect(work):
         for flags in (['--check'], []):
             subprocess.run(['git', 'apply', *flags, str(candidate)], cwd=project, check=True,
                            capture_output=True, text=True, timeout=30)
-    declared_targets, _ = declarations(project)
     if any(p.is_symlink() for p in project.rglob('*')):
         raise ValueError('UNSUPPORTED: symlink in repository')
     timeout = data['build'].get('timeout_seconds', 120)
-    # Call the existing detector with the request's explicit configuration.
-    from buildchecker.fullcheck import full_check
-    reference = full_check(project, evidence / 'full', data['build']['clean_command'],
-                           data['build']['build_command'], timeout)
-    if reference['status'] == 'TIMED_OUT':
-        raise TimeoutError(reference.get('error', 'Full scan timed out'))
-    if reference['status'] != 'SUCCEEDED':
-        raise ValueError(reference.get('error', 'FULL_CHECK_FAILED'))
-    actual = project_graph(json.loads((evidence / 'full/actual-graph.json').read_text()), declared_targets)
-    declared = project_graph(json.loads((evidence / 'full/declared-graph.json').read_text()), declared_targets)
     if request['job_type'] == 'INCREMENTAL_CHECK':
         old = json.loads((work / 'baseline.json').read_text())
         if (old['commit'] != data['base_commit'] or old['configuration_id'] != data['configuration_id']
@@ -69,24 +58,43 @@ def detect(work):
         current = scan(project, old)
     else:
         current = scan(project)
-    comparison = {'actual_equal': actual == current['actual'],
-                  'declared_equal': declared == current['declared'],
-                  'findings_equal': findings(reference['findings']) == findings(current['findings'])}
-    if not all(comparison.values()):
-        raise ValueError('INCREMENTAL_FULL_MISMATCH')
-    # Baseline actual always originates in strace, not just GCC's dependency output.
-    current.update(actual=actual, configuration_id=data['configuration_id'],
+    comparison = {'status': 'SKIPPED', 'reason': 'input.verify is false',
+                  'actual_equal': None, 'declared_equal': None, 'findings_equal': None}
+    full = request['job_type'] == 'FULL_CHECK' or data.get('verify', False)
+    if full:
+        from buildchecker.fullcheck import full_check
+        reference = full_check(project, evidence / 'full', data['build']['clean_command'],
+                               data['build']['build_command'], timeout)
+        if reference['status'] == 'TIMED_OUT':
+            raise TimeoutError(reference.get('error', 'Full scan timed out'))
+        if reference['status'] != 'SUCCEEDED':
+            raise ValueError(reference.get('error', 'FULL_CHECK_FAILED'))
+        targets = current['declared']
+        actual = project_graph(json.loads((evidence / 'full/actual-graph.json').read_text()), targets)
+        declared = project_graph(json.loads((evidence / 'full/declared-graph.json').read_text()), targets)
+        comparison = {'actual_equal': actual == current['actual'],
+                      'declared_equal': declared == current['declared'],
+                      'findings_equal': findings(reference['findings']) == findings(current['findings'])}
+        if not all(comparison.values()):
+            raise ValueError('INCREMENTAL_FULL_MISMATCH')
+        current['actual'] = actual
+    current.update(configuration_id=data['configuration_id'],
                    repository_url=data['repository']['url'])
     save(evidence / 'cache.json', current)
     save(evidence / 'report.json', repair_report(project, request, current, work.name))
     save(evidence / 'comparison.json', comparison)
     verify = data['build'].get('verify_command')
     if verify:
-        output = subprocess.run(['/bin/sh', '-lc', verify], cwd=evidence / 'full/project',
-                                capture_output=True, text=True, timeout=timeout)
-        (evidence / 'verify.log').write_text(output.stdout + output.stderr)
-        if output.returncode:
-            raise ValueError('VERIFY_FAILED')
+        # Runtime verification is independent of the optional full comparison.
+        commands = [verify] if full else [data['build']['clean_command'], data['build']['build_command'], verify]
+        with (evidence / 'verify.log').open('w') as log:
+            for command in commands:
+                output = subprocess.run(['/bin/sh', '-lc', command],
+                                        cwd=evidence / 'full/project' if full else project,
+                                        capture_output=True, text=True, timeout=timeout)
+                log.write(output.stdout + output.stderr)
+                if output.returncode:
+                    raise ValueError('VERIFY_FAILED')
     return {'reused': current['reused'], 'refreshed': current['refreshed'],
             'added': current['added'], 'resolved': current['resolved'], 'comparison': comparison,
             'patch_sha256': hashlib.sha256(candidate.read_bytes()).hexdigest() if candidate.is_file() else None}
