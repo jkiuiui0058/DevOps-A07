@@ -19,7 +19,9 @@ class ProfileTests(unittest.TestCase):
         old=scan(self.p)
         (self.p/'main.c').write_text('#include "extra.h"\n'+(self.p/'main.c').read_text());commit(self.p,'new include')
         r=scan(self.p,old)
-        self.assertIn(['MISSING','main.o','extra.h'],r['added']);self.assertEqual(len(r['refreshed']),2)
+        self.assertIn(['MISSING','main.o','extra.h'],r['added'])
+        self.assertEqual(r['refreshed'], ['main.o'])
+        self.assertEqual(r['reused'], ['helper.o'])
 
     def test_patch_preserves_redundant_dependency(self):
         r=scan(self.p);diff,plan=patch(self.p,r)
@@ -59,10 +61,8 @@ class E8_newtest1(unittest.TestCase):
             self.assertIn(
                 ['MISSING', 'main.o', 'extra.h'], result['added']
             )
-            self.assertEqual(result['reused'], [])
-            self.assertEqual(
-                set(result['refreshed']), {'main.o', 'helper.o'}
-            )
+            self.assertEqual(result['reused'], ['helper.o'])
+            self.assertEqual(result['refreshed'], ['main.o'])
 
             full = scan(p)
             self.assertEqual(result['actual'], full['actual'])
@@ -95,10 +95,8 @@ class E9_newtest1(unittest.TestCase):
                 ['MISSING', 'main.o', 'extra.h']
             ])
             self.assertEqual(result['added'], [])
-            self.assertEqual(result['reused'], [])
-            self.assertEqual(
-                set(result['refreshed']), {'main.o', 'helper.o'}
-            )
+            self.assertEqual(result['reused'], ['helper.o'])
+            self.assertEqual(result['refreshed'], ['main.o'])
 
             full = scan(p)
             self.assertEqual(result['actual'], full['actual'])
@@ -193,8 +191,8 @@ class StudentE9A_241098114(unittest.TestCase):
             })
             self.assertEqual(result['added'], [])
             self.assertEqual(result['resolved'], [['REDUNDANT', 'main.o', 'extra.h']])
-            self.assertEqual(result['reused'], [])
-            self.assertEqual(result['refreshed'], ['main.o', 'helper.o'])
+            self.assertEqual(result['reused'], ['helper.o'])
+            self.assertEqual(result['refreshed'], ['main.o'])
             self.assertEqual(result['declared'], old['declared'])
             self.assertNotEqual(result['key'], old['key'])
             for field in ['actual', 'declared', 'findings']:
@@ -293,8 +291,8 @@ class StudentE8AIndirectInclude_241250005(unittest.TestCase):
             r=scan(p,old)
             self.assertEqual(r['actual']['main.o'],['config.h','extra.h','main.c'])
             self.assertIn(['MISSING','main.o','extra.h'],r['added'])
-            self.assertEqual(r['refreshed'],['main.o','helper.o'])
-            self.assertEqual(r['reused'],[])
+            self.assertEqual(r['refreshed'],['main.o'])
+            self.assertEqual(r['reused'],['helper.o'])
 
 class StudentE9AExtra_241250005(unittest.TestCase):
     def test_flags_change_refreshes_all_but_findings_stable(self):

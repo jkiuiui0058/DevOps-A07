@@ -6,12 +6,14 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import Mock, patch
+import types
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from api import Store, digest, handler
-from worker import repair_report, save
+from api import Store, digest, handler, validate
+from worker import detect, repair_report, save
 
 
 def request():
@@ -20,6 +22,66 @@ def request():
         'environment': {'image': 'test-image', 'project_root': '/workspace/project'},
         'build': {'clean_command': 'make clean', 'build_command': 'make app'},
         'commit': 'a' * 40, 'configuration_id': 'test-config', 'defined_by': 'A07', 'idempotency_key': 'one'}}
+
+
+class WorkerChecks(unittest.TestCase):
+    def test_optional_verification(self):
+        for job_type, verify in [('INCREMENTAL_CHECK', None), ('INCREMENTAL_CHECK', False),
+                                 ('INCREMENTAL_CHECK', True), ('FULL_CHECK', None)]:
+            with self.subTest(job_type=job_type, verify=verify), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                (work / 'repo').mkdir()
+                (work / 'repo/Makefile').write_text('app: main.o\n')
+                req = request()
+                req['job_type'] = job_type
+                req['input']['base_commit'] = 'a' * 40
+                if verify is not None:
+                    req['input']['verify'] = verify
+                old = {'commit': 'a' * 40, 'configuration_id': 'test-config',
+                       'repository_url': req['input']['repository']['url']}
+                save(work / 'request.json', req)
+                save(work / 'baseline.json', old)
+                current = {'actual': {}, 'declared': {}, 'findings': [], 'reused': [],
+                           'refreshed': [], 'added': [], 'resolved': []}
+                scan = Mock(return_value=current)
+                def full_check(project, evidence, *args):
+                    save(evidence / 'actual-graph.json', [])
+                    save(evidence / 'declared-graph.json', [])
+                    return {'status': 'SUCCEEDED', 'findings': []}
+                full = Mock(side_effect=full_check)
+                modules = {'lab': types.SimpleNamespace(scan=scan),
+                           'e11_a': types.SimpleNamespace(project_graph=lambda edges, targets: {}, findings=lambda f: f),
+                           'buildchecker': types.ModuleType('buildchecker'),
+                           'buildchecker.fullcheck': types.SimpleNamespace(full_check=full)}
+                with patch.dict('sys.modules', modules):
+                    result = detect(work)
+                scan.assert_called_once()
+                self.assertEqual(full.call_count, int(job_type == 'FULL_CHECK' or verify is True))
+                comparison = json.loads((work / 'evidence/comparison.json').read_text())
+                self.assertEqual(comparison, result['comparison'])
+                if not full.called:
+                    self.assertEqual(comparison['status'], 'SKIPPED')
+                    self.assertIsNone(comparison['actual_equal'])
+                for name in ('report.json', 'cache.json', 'comparison.json'):
+                    self.assertTrue((work / 'evidence' / name).is_file())
+
+    def test_verify_validation(self):
+        req = request()
+        for value in (False, True, 0, 1, 'true', None):
+            req['input']['verify'] = value
+            with self.assertRaises(ValueError):
+                validate(req, [req['input']['repository']['url']], ['test-image'])
+        req['job_type'] = 'INCREMENTAL_CHECK'
+        req['input'].update(base_commit='a' * 40, baseline={
+            'commit': 'a' * 40, 'configuration_id': 'test-config',
+            'actual_graph_uri': 'artifact://pair07/example/cache.json', 'sha256': '0' * 64})
+        for value in (False, True):
+            req['input']['verify'] = value
+            validate(req, [req['input']['repository']['url']], ['test-image'])
+        for value in (0, 1, 'true', None):
+            req['input']['verify'] = value
+            with self.assertRaisesRegex(ValueError, 'verify must be a boolean'):
+                validate(req, [req['input']['repository']['url']], ['test-image'])
 
 
 class ServiceChecks(unittest.TestCase):

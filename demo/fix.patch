@@ -1,0 +1,12 @@
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -5,7 +5,7 @@
+ app: main.o helper.o
+ 	$(CC) $(CFLAGS) main.o helper.o -o app
+ 
+-main.o: main.c sensor.h
++main.o: main.c sensor.h policy.h
+ 	$(CC) $(CFLAGS) -c main.c -o main.o
+ 
+ helper.o: helper.c sensor.h

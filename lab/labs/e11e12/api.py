@@ -47,8 +47,10 @@ def validate(request, allowed_repos, images):
     required = {'repository', 'environment', 'build', 'configuration_id', 'commit', 'defined_by', 'idempotency_key'}
     if request['job_type'] == 'INCREMENTAL_CHECK':
         required |= {'baseline', 'base_commit'}
-    if not isinstance(data, dict) or set(data) != required:
+    if not isinstance(data, dict) or set(data) - {'verify'} != required:
         raise ValueError('Invalid input fields')
+    if 'verify' in data and (request['job_type'] != 'INCREMENTAL_CHECK' or type(data['verify']) is not bool):
+        raise ValueError('verify must be a boolean for INCREMENTAL_CHECK')
     repo = data['repository']
     if not isinstance(repo, dict) or set(repo) != {'url', 'commit'}:
         raise ValueError('repository requires url/commit')

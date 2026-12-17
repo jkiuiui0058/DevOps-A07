@@ -5,6 +5,7 @@ The controlled fixture uses real Git commits, not a production benchmark.
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import uuid
 from pathlib import Path
@@ -53,14 +54,29 @@ def snapshot(repo, revision, dest):
     run(['git', 'checkout', '--detach', revision], dest)
 
 
-def project_graph(edges):
+def object_target(target):
+    return re.fullmatch(r'[\w.-]+\.o', target) is not None
+
+
+def project_graph(edges, targets=None):
+    """Project every supported object, including explicitly empty targets.
+
+    >>> project_graph([{'target': 'other.o', 'dependency': 'other.c'},
+    ...                {'target': 'app', 'dependency': 'other.o'}])
+    {'other.o': ['other.c']}
+    >>> project_graph([], ['empty.o'])
+    {'empty.o': []}
+    >>> [object_target(t) for t in ('extra.part.o', 'sub/a.o', '../a.o', '%.o')]
+    [True, False, False, False]
+    """
+    targets = targets if targets is not None else sorted({e['target'] for e in edges if object_target(e['target'])})
     return {t: sorted({e['dependency'] for e in edges if e['target'] == t})
-            for t in ('main.o', 'helper.o')}
+            for t in targets}
 
 
 def findings(items):
     return sorted((f['type'], f['target'], f['dependency']) for f in items
-                  if f['target'] in ('main.o', 'helper.o'))
+                  if object_target(f['target']))
 
 
 def full(project, out):
@@ -81,7 +97,7 @@ def execute(repo, base_sha, target_sha, out):
         snapshot(repo, target_sha, target)
         baseline = full(base, out / 'baseline-full')
         cache = scan(base)
-        actual = project_graph(json.loads((out / 'baseline-full/actual-graph.json').read_text()))
+        actual = project_graph(json.loads((out / 'baseline-full/actual-graph.json').read_text()), cache['declared'])
         baseline_graph_matches = actual == cache['actual']
         if not baseline_graph_matches:
             raise ValueError('BASELINE_GRAPH_MISMATCH')
@@ -97,8 +113,8 @@ def execute(repo, base_sha, target_sha, out):
         current = scan(target, old)
         save(out / 'incremental-report.json', current)
         reference = full(target, out / 'target-full')
-        reference_actual = project_graph(json.loads((out / 'target-full/actual-graph.json').read_text()))
-        reference_declared = project_graph(json.loads((out / 'target-full/declared-graph.json').read_text()))
+        reference_actual = project_graph(json.loads((out / 'target-full/actual-graph.json').read_text()), current['declared'])
+        reference_declared = project_graph(json.loads((out / 'target-full/declared-graph.json').read_text()), current['declared'])
         checks = {
             'baseline_actual_matches_gcc': baseline_graph_matches,
             'baseline_findings_match': findings(baseline['findings']) == findings(cache['findings']),
@@ -178,8 +194,8 @@ def main():
     include_result = execute(repo, base, include, out / 'include-change')
     body_result = execute(repo, base, body, out / 'personal-body-change')
     negatives = rejection_checks(out / 'include-change/full-check.json', base, out / 'contract-rejections')
-    assert include_result['refreshed'] == ['main.o', 'helper.o']
-    assert include_result['reused'] == []
+    assert include_result['refreshed'] == ['main.o']
+    assert include_result['reused'] == ['helper.o']
     assert include_result['added'] == [['MISSING', 'main.o', 'extra.h']]
     assert body_result['reused'] == ['main.o', 'helper.o']
     assert body_result['refreshed'] == []

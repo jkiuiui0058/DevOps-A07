@@ -25,6 +25,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build teaching toolchain image
         run: docker build --build-arg BASE_IMAGE=python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74 --build-arg DEBIAN_MIRROR=https://deb.debian.org --build-arg PIP_INDEX_URL=https://pypi.org/simple -f lab/labs/e8e10/environment/services/buildchecker/Dockerfile -t course-e8e10:ci lab/labs/e8e10/environment
+      - name: Worker and target regressions with real Linux tools (no skips)
+        working-directory: lab
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --cap-add SYS_PTRACE --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e PYTHONPATH=/course/labs/e8e10:/app \
+            -v "$PWD:/course" -w /course course-e8e10:ci sh -ec '
+              for tool in git make gcc strace sh; do command -v "$tool"; done
+              strace -o /dev/null true
+              python3 -c '\''import sys, unittest; suite = unittest.defaultTestLoader.discover("labs/e11e12", pattern="test_worker.py"); result = unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful() or bool(result.skipped) or result.testsRun == 0)'\''
+              python3 labs/e8e10/test_targets.py
+              python3 -m unittest discover -s labs/e8e10 -p test_verification.py -v
+            '
       - name: E11 baseline actual-graph vs incremental (real commits)
         working-directory: lab
         run: |
