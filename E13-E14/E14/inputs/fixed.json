@@ -1,8 +1,0 @@
-{
-  "repo": "/course/data/fixed/repo",
-  "base": "79e9411bebf309d2a739cb67e5bd90199ccb353a",
-  "target": "e10bf3660e280870c6a180b43d9947a2d3224f6d",
-  "candidate": "/course/data/candidate.Dockerfile",
-  "expected_output": "1",
-  "build_timeout": 600
-}

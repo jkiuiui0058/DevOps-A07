@@ -1,11 +1,16 @@
 {
   "scope": "A07 group E13-E14 experiment evidence",
-  "files_checked": 22,
-  "e14_artifact_hashes_verified": 498,
-  "private_value_scan": "passed",
+  "files_checked": 6,
   "markdown_entry_links": "passed",
   "formal_rc_released": false,
-  "repository_index_files": 22,
-  "repository_index_scope": "Reports, input sources, key requests, terminal responses, patches and verification summaries.",
-  "full_local_files_checked": 1170
+  "repository_index_files": 6,
+  "repository_index_scope": "Five Markdown reports and verification metadata; manifest excludes itself.",
+  "teaching_e14_artifact_hashes_verified": 498,
+  "live_e14_result": "SUCCEEDED",
+  "live_e14_trace_id": "trace-f29c1af9368243b7bddcdbe45050fcd3",
+  "live_e14_summary_source": "E14/evidence/live-20261218-final/resume-result.json",
+  "live_e14_mode": "resumed_after_image_build",
+  "live_e14_chain_checks": "passed: draft/environment, report producer/hash, patch hash, incremental/full equivalence, independent outputs and rebuild",
+  "evidence_storage": "local_only",
+  "historical_evidence_archive": "evidence/archive/"
 }
